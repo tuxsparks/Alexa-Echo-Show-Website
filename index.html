@@ -520,13 +520,10 @@
         }
       }
 
-      let fullscreenAttempted = false;
+      // Only arm the silent Silk keep-alive on tap; do not auto-request fullscreen
+      // so Silk/Fire OS won't keep showing the "Press to exit fullscreen" prompt.
       document.addEventListener('pointerdown', () => {
         armSilkKeepAlive();
-        if (!fullscreenAttempted && !document.fullscreenElement) {
-          fullscreenAttempted = true;
-          document.documentElement.requestFullscreen?.().catch(() => {});
-        }
       }, { passive: true });
 
       // Navigation
